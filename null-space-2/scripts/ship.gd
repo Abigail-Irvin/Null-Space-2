@@ -26,10 +26,15 @@ func _physics_process(delta: float) -> void:
 		direction.y = -1;
 	direction = self.global_basis * direction.normalized()
 	velocity = velocity.lerp(direction * max_speed * delta, 0.045); # += direction * max_speed * delta;
+	var yaw: float = 0;
+	if Input.is_action_pressed("yaw_left"):
+		yaw += yaw_rate * delta;
+	elif Input.is_action_pressed("yaw_right"):
+		yaw -= yaw_rate * delta;
+	rotate_object_local(Vector3.UP, deg_to_rad(yaw));
 	move_and_slide();
 
 func _input(event: InputEvent) -> void:
-	var rotation_angles: Vector3 = Vector3.ZERO;
 	if event.is_action_pressed("exit"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event.is_action_pressed("click"):
@@ -37,14 +42,12 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		if Input.is_action_pressed("yaw_left"):
-			rotation_angles[1] += yaw_rate * get_process_delta_time();
-		elif Input.is_action_pressed("yaw_right"):
-			rotation_angles[1] -= yaw_rate * get_process_delta_time();
+		var pitch: float = 0;
+		var roll: float = 0;
 		if event is InputEventMouseMotion:
-			rotation_angles[2] += event.relative.x * mouse_speed;
-			rotation_angles[0] += -event.relative.y * mouse_speed;
+			roll += event.relative.x * mouse_speed;
+			pitch += -event.relative.y * mouse_speed;
 		
-		rotate_object_local(Vector3.FORWARD, deg_to_rad(rotation_angles[2]));
-		rotate_object_local(Vector3.RIGHT, deg_to_rad(rotation_angles[0]));
-		rotate_object_local(Vector3.UP, deg_to_rad(rotation_angles[1]));
+		rotate_object_local(Vector3.FORWARD, deg_to_rad(roll));
+		rotate_object_local(Vector3.RIGHT, deg_to_rad(pitch));
+		
