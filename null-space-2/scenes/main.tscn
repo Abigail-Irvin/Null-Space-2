@@ -1,3 +1,14 @@
 [gd_scene format=3 uid="uid://cl2oxr6oy4oxd"]
 
+[ext_resource type="PackedScene" uid="uid://x8ebwbg5lvrp" path="res://scenes/ship.tscn" id="1_o5qli"]
+
 [node name="Main" type="Node3D" unique_id=2013183993]
+
+[node name="Ship" parent="." unique_id=1678926617 instance=ExtResource("1_o5qli")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1200938284]
+transform = Transform3D(0.9588445, -0.18160272, -0.21826051, 0.28393167, 0.61327696, 0.73707134, -9.7544515e-09, -0.7687078, 0.6395999, 0, 7.7711124, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=413828452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9247589, -4.223529, -0.815361)
+size = Vector3(15.916748, 1, 18.552124)

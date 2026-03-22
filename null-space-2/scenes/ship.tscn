@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://x8ebwbg5lvrp"]
+
+[ext_resource type="Script" uid="uid://cyrky7ckiaidf" path="res://scripts/ship.gd" id="1_q631a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_03b2l"]
+
+[node name="Ship" type="CharacterBody3D" unique_id=1469084753]
+motion_mode = 1
+script = ExtResource("1_q631a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=805252749]
+shape = SubResource("BoxShape3D_03b2l")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=861027872]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1543460821]
+transform = Transform3D(1, 0, 0, 0, 0.91771996, 0.397228, 0, -0.397228, 0.91771996, 0.052075744, 1.0681211, 2.2305052)
