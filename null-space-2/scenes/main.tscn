@@ -1,8 +1,23 @@
 [gd_scene format=3 uid="uid://cl2oxr6oy4oxd"]
 
+[ext_resource type="Shader" uid="uid://dmq5wwbqfk5kr" path="res://assets/skybox/base_space.tres" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://x8ebwbg5lvrp" path="res://scenes/ship.tscn" id="1_o5qli"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sugp2"]
+shader = ExtResource("1_0wfyh")
+
+[sub_resource type="Sky" id="Sky_jyhfs"]
+sky_material = SubResource("ShaderMaterial_sugp2")
+
+[sub_resource type="Environment" id="Environment_o5qli"]
+background_mode = 2
+sky = SubResource("Sky_jyhfs")
+ambient_light_source = 3
+
 [node name="Main" type="Node3D" unique_id=2013183993]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=895925443]
+environment = SubResource("Environment_o5qli")
 
 [node name="Ship" parent="." unique_id=1678926617 instance=ExtResource("1_o5qli")]
 

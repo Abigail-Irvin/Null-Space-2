@@ -1,0 +1,28 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dmq5wwbqfk5kr"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_h2kxc"]
+input_name = "sky_coords"
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cp1kc"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_i6n4a"]
+texture = SubResource("NoiseTexture2D_cp1kc")
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_3axhy"]
+parameter_name = "Texture2DParameter"
+texture_type = 1
+
+[resource]
+mode = 3
+flags/use_half_res_pass = false
+flags/use_quarter_res_pass = false
+flags/disable_fog = false
+flags/use_debanding = false
+nodes/sky/0/position = Vector2(600, 146.66667)
+nodes/sky/2/node = SubResource("VisualShaderNodeInput_h2kxc")
+nodes/sky/2/position = Vector2(-266.66666, 120)
+nodes/sky/3/node = SubResource("VisualShaderNodeTexture_i6n4a")
+nodes/sky/3/position = Vector2(200, 106.666664)
+nodes/sky/4/node = SubResource("VisualShaderNodeTexture2DParameter_3axhy")
+nodes/sky/4/position = Vector2(-266.66666, 293.33334)
+nodes/sky/connections = PackedInt32Array(2, 0, 3, 0, 3, 0, 0, 0, 4, 0, 3, 2)
